@@ -318,7 +318,7 @@ const GITHUB="https://github.com/GilDark012";
 const LINKEDIN="https://www.linkedin.com/in/mounzeogil-allen/";
 const EMAIL="gil.allen.mounzeo@gmail.com";
 const PHONE="+33 6 50 17 61 72";
-const PHOTO=""; // set to a photo URL/asset to show the portrait; empty shows the GM monogram
+const PHOTO="assets/portrait.jpg"; // set to a photo URL/asset to show the portrait; empty shows the GM monogram
 
 /* schematic, illustrative project visuals (theme-aware via CSS variables) */
 const PSVG=[
@@ -616,7 +616,7 @@ $("themeBtn").addEventListener("click",()=>{
 function setupPhoto(){
   const img=$("profile-photo"), ph=$("photo-ph");
   if(!img||!ph)return;
-  if(PHOTO){img.src=PHOTO;img.hidden=false;ph.hidden=true;}
+  if(PHOTO){img.onerror=function(){img.hidden=true;ph.hidden=false;};img.hidden=false;ph.hidden=true;img.src=PHOTO;}
   else{img.hidden=true;ph.hidden=false;}
 }
 applyTheme();
