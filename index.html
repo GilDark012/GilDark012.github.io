@@ -141,7 +141,7 @@
   /* projects */
   .projects{display:flex;flex-direction:column;gap:16px}
   .proj{background:var(--surface);border:1px solid var(--border);border-radius:14px;
-    padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:row;gap:24px;align-items:stretch;
+    padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;
     text-decoration:none;transition:transform .12s ease, border-color .12s ease}
   .pbody{display:flex;flex-direction:column;flex:1;min-width:0}
   .proj:hover{transform:translateY(-3px);border-color:var(--border-strong)}
@@ -153,7 +153,14 @@
   .proj .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
   .proj .tags span{font-size:.7rem;color:var(--fg);background:var(--surface-2);
     border:1px solid var(--border);padding:3px 8px;border-radius:6px}
-  @media (max-width:860px){ .proj{flex-direction:column;gap:0} .proj .viz{flex:auto;margin-bottom:14px;aspect-ratio:320/110} }
+  @media (max-width:860px){ .projects{gap:14px} }
+  @media (min-width:861px){
+    .proj{display:block}
+    .proj::after{content:"";display:block;clear:both}
+    .proj .viz{float:left;width:300px;margin:0 24px 14px 0}
+    .pbody{display:block}
+    .proj .metric{display:inline-block}
+  }
 
   /* skills */
   .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -215,7 +222,7 @@
   .stat .lbl{margin-top:10px;font-size:.84rem;color:var(--muted);line-height:1.4}
   @media (max-width:760px){ .stats{grid-template-columns:repeat(2,1fr)} }
   /* project visual */
-  .proj .viz{flex:0 0 300px;border-radius:10px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);min-height:150px}
+  .proj .viz{margin-bottom:16px;border-radius:10px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);aspect-ratio:320/110}
   .proj .viz svg{display:block;width:100%;height:100%}
 
   @media (prefers-reduced-motion: reduce){ *{transition:none!important} .btn:hover,.proj:hover{transform:none} }
@@ -342,6 +349,20 @@ const PSVG=[
 <polyline fill="none" stroke="var(--role-ai)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="8,42 30,46 52,38 74,48 96,40 118,50 140,38 162,52 184,44 206,60 228,86 250,90 272,86 300,88"/>
 <circle cx="238" cy="88" r="4" fill="var(--role-de)"/>
 <g font-family="var(--f-head)" font-size="8.5" fill="var(--faint)"><text x="6" y="98">EAR</text></g>
+</svg>`,
+`<svg viewBox="0 0 320 110" role="img" aria-label="Mood-to-manga ReAct loop illustration">
+<g stroke="var(--border-strong)" stroke-width="2"><line x1="49" y1="44" x2="132" y2="44"/><line x1="188" y1="44" x2="271" y2="44"/></g>
+<circle cx="160" cy="44" r="26" fill="none" stroke="var(--role-ai)" stroke-width="2.5"/>
+<circle cx="160" cy="18" r="4" fill="var(--role-de)"/>
+<circle cx="160" cy="70" r="4" fill="var(--role-de)"/>
+<polygon points="151,13 163,18 151,24" fill="var(--role-ai)"/>
+<polygon points="169,64 157,70 169,76" fill="var(--role-ai)"/>
+<text x="160" y="40" font-family="var(--f-head)" font-size="9" fill="var(--muted)" text-anchor="middle">Reason</text>
+<text x="160" y="53" font-family="var(--f-head)" font-size="9" fill="var(--muted)" text-anchor="middle">+ Act</text>
+<g fill="var(--surface)" stroke="var(--role-ai)" stroke-width="2"><circle cx="34" cy="44" r="15"/><circle cx="286" cy="44" r="15"/></g>
+<circle cx="34" cy="44" r="3.5" fill="var(--role-ai)"/>
+<g stroke="var(--role-ai)" stroke-width="2" fill="none" stroke-linecap="round"><path d="M280,39 h12 M280,44 h12 M280,49 h12 M286,37 v14"/></g>
+<g font-family="var(--f-head)" font-size="9" fill="var(--muted)" text-anchor="middle"><text x="34" y="84">Mood</text><text x="286" y="84">Manga</text></g>
 </svg>`
 ];
 
@@ -358,7 +379,7 @@ const DATA = {
     cta:[["View projects","#projects","primary"],["GitHub",GITHUB,""],["LinkedIn",LINKEDIN,""]],
     voiceNote:"A note in my own words: my sharpest work is in LLM & RAG pipelines. I am now deliberately deepening my data-engineering and cloud skills — which is exactly why I started a second MSc.",
     secs:{roles:"How I can help",exp:"Experience",proj:"Selected projects",hiw:"How I work",skills:"Skills",edu:"Education & languages",contact:"Get in touch"},
-    stats:[["90%+","GNSS interference detection reliability on real-world data"],["2 yrs","building & deploying LLM pipelines in production (DGAC)"],["3","flagship AI & data projects shipped"],["1","research preprint published (VCBench)"]],
+    stats:[["90%+","GNSS interference detection reliability on real-world data"],["2 yrs","building & deploying LLM pipelines in production (DGAC)"],["4","flagship AI & data projects shipped"],["1","research preprint published (VCBench)"]],
     projNote:"Schematic illustrations of each project — click a card to open the code on GitHub.",
     whyLabel:"Why —",
     hiw:{lead:"A model is one part of the system. The rest is engineering.",items:[{h:"Typed contracts & evals, not hope",p:"I validate model outputs against schemas and measure quality, so a pipeline fails loudly instead of silently."},{h:"Reliability first",p:"In a critical environment like the DGAC, I design for what happens when a model or API fails — not only the happy path."},{h:"Reproducible & auditable",p:"Versioned data, tests and CI mean every result can be traced and rerun — essential when decisions depend on it."}]},
@@ -388,7 +409,8 @@ const DATA = {
     projects:[
       {h:"Drift-aware fusion control",p:"Master's thesis (aivancity, 2026). A sequential recommender that detects, user by user, when recent behaviour genuinely diverges from the long-term profile — a per-user z-score and CUSUM on a drift signal — then rebalances a GRU short-term representation against a long-term one online. On Amazon Reviews'23 the adaptive policy robustly beats a sliding-window baseline across sudden, gradual and recurring drift (every 95% CI excluding zero) and a learned fusion gate in every scenario, and is never significantly worse than a well-tuned static fusion. The backbone beats the popularity floor by 47% (NDCG@10 0.0171 vs 0.0116) and matches RecBole's GRU4Rec and SASRec. Seed-robust (20–30 seeds, confidence intervals) and fully reproducible.",metric:"Detection 0.644 ± 0.014 at 2.4% false-alarm · 20 seeds",why:"the detector privileges persistence and a gradual, reversible weight change over instant switching, so a single unusual click never discards a user's established profile — and the false-alarm rate is reported as a first-class metric.",tags:["PyTorch","GRU","CUSUM","RecBole","pytest","CI"],url:GITHUB+"/drift-aware-fusion-control"},
       {h:"VCBench RAG",p:"RAG pipeline (OpenAI embeddings, ChromaDB, GPT-4o) predicting founder success on the VCBench benchmark against a zero-shot GPT-4o baseline. Published as a preprint.",metric:"Published preprint · vs GPT-4o baseline",why:"RAG over fine-tuning keeps predictions grounded in retrieved evidence — cheaper, auditable, and no risk of memorising a small benchmark.",tags:["RAG","ChromaDB","GPT-4o","Embeddings"],url:GITHUB+"/vcbench_rag"},
-      {h:"BlinkGuard",p:"Real-time drowsiness detection for readers. MediaPipe Face Mesh tracks the eye aspect ratio from a standard webcam and triggers an escalating alarm. Runs fully on-device.",metric:"Real-time · 100% on-device",why:"running fully on-device protects the webcam feed and removes the network latency a real-time alarm cannot afford.",tags:["MediaPipe","Computer Vision","PyQt6","On-device"],url:GITHUB+"/BlinkGuard"}
+      {h:"BlinkGuard",p:"Real-time drowsiness detection for readers. MediaPipe Face Mesh tracks the eye aspect ratio from a standard webcam and triggers an escalating alarm. Runs fully on-device.",metric:"Real-time · 100% on-device",why:"running fully on-device protects the webcam feed and removes the network latency a real-time alarm cannot afford.",tags:["MediaPipe","Computer Vision","PyQt6","On-device"],url:GITHUB+"/BlinkGuard"},
+      {h:"Mood Librarian",p:"An agentic AI that recommends manga from how you feel — and explains why, pointing to a specific moment worth reading for. A ReAct-style tool-calling loop on a Groq-hosted LLM reasons over tools that find and verify titles (MyAnimeList, OpenLibrary). Shipped as a FastAPI service, deployed on Render, with an API-key-protected endpoint, per-IP rate limiting and request timeouts. A safety guardrail detects crisis language and returns support resources instead of a recommendation; the mood text is never stored.",metric:"Live on Render · ReAct agent · CI (ruff + pytest)",why:"every recommendation has to justify itself against the stated mood, so the agent gives a concrete reason rather than a generic match — and the crisis guardrail always takes priority over recommending.",tags:["FastAPI","Groq","ReAct","Docker","Render","pytest"],url:GITHUB+"/mood-librarian-agent"}
     ],
     skills:[
       {h:"AI, Deep Learning & ML",items:["TensorFlow","Keras","scikit-learn","Feature engineering","GCP","Azure"]},
@@ -415,7 +437,7 @@ const DATA = {
     cta:[["Voir les projets","#projects","primary"],["GitHub",GITHUB,""],["LinkedIn",LINKEDIN,""]],
     voiceNote:"Un mot de ma part : mon point fort, ce sont les pipelines LLM & RAG. J'approfondis maintenant volontairement mes compétences en data engineering et cloud — d'où ce second MSc.",
     secs:{roles:"Comment je peux aider",exp:"Expérience",proj:"Projets sélectionnés",hiw:"Ma façon de travailler",skills:"Compétences",edu:"Formation & langues",contact:"Me contacter"},
-    stats:[["90%+","fiabilité de détection des interférences GNSS sur données réelles"],["2 ans","de pipelines LLM conçus et déployés en production (DGAC)"],["3","projets IA & data phares livrés"],["1","preprint de recherche publié (VCBench)"]],
+    stats:[["90%+","fiabilité de détection des interférences GNSS sur données réelles"],["2 ans","de pipelines LLM conçus et déployés en production (DGAC)"],["4","projets IA & data phares livrés"],["1","preprint de recherche publié (VCBench)"]],
     projNote:"Illustrations schématiques de chaque projet — cliquez une carte pour ouvrir le code sur GitHub.",
     whyLabel:"Pourquoi —",
     hiw:{lead:"Un modèle n'est qu'une partie du système. Le reste, c'est de l'ingénierie.",items:[{h:"Des contrats typés & des évals, pas de l'espoir",p:"Je valide les sorties des modèles selon des schémas et je mesure la qualité : un pipeline échoue franchement plutôt qu'en silence."},{h:"La fiabilité d'abord",p:"En environnement critique comme à la DGAC, je conçois pour les cas d'échec d'un modèle ou d'une API, pas seulement le cas idéal."},{h:"Reproductible & auditable",p:"Données versionnées, tests et CI : chaque résultat peut être tracé et rejoué — essentiel quand des décisions en dépendent."}]},
@@ -445,7 +467,8 @@ const DATA = {
     projects:[
       {h:"Drift-aware fusion control",p:"Mémoire de fin d'études (aivancity, 2026). Un système de recommandation séquentiel qui détecte, utilisateur par utilisateur, quand le comportement récent diverge réellement du profil de long terme — un z-score par utilisateur et un CUSUM sur un signal de dérive — puis rééquilibre en ligne une représentation GRU de court terme face à une de long terme. Sur Amazon Reviews'23, la politique adaptative surpasse de façon robuste une fenêtre glissante sur les dérives soudaines, graduelles et récurrentes (tous les IC à 95 % excluant zéro) ainsi qu'une porte de fusion apprise dans chaque scénario, et n'est jamais significativement moins bonne qu'une fusion statique bien réglée. Le backbone bat le plancher de popularité de 47 % (NDCG@10 0,0171 vs 0,0116) et égale GRU4Rec et SASRec de RecBole. Robuste aux graines (20–30 graines, intervalles de confiance) et entièrement reproductible.",metric:"Détection 0,644 ± 0,014 à 2,4 % de fausses alertes · 20 graines",why:"le détecteur privilégie la persistance et un changement de poids graduel et réversible plutôt qu'un basculement instantané — un seul clic inhabituel ne détruit jamais le profil établi d'un utilisateur, et le taux de fausses alertes est une métrique de premier plan.",tags:["PyTorch","GRU","CUSUM","RecBole","pytest","CI"],url:GITHUB+"/drift-aware-fusion-control"},
       {h:"VCBench RAG",p:"Pipeline RAG (embeddings OpenAI, ChromaDB, GPT-4o) prédisant le succès des fondateurs sur le benchmark VCBench face à une baseline GPT-4o zero-shot. Publié en preprint.",metric:"Preprint publié · vs baseline GPT-4o",why:"le RAG plutôt que le fine-tuning ancre les prédictions dans des preuves récupérées — moins cher, auditable, sans mémoriser un petit benchmark.",tags:["RAG","ChromaDB","GPT-4o","Embeddings"],url:GITHUB+"/vcbench_rag"},
-      {h:"BlinkGuard",p:"Détection de somnolence en temps réel pour les lecteurs. MediaPipe Face Mesh suit le ratio d'ouverture des yeux via une webcam standard et déclenche une alarme progressive. 100 % en local.",metric:"Temps réel · 100% en local",why:"le 100 % local protège le flux webcam et supprime la latence réseau qu'une alarme temps réel ne peut tolérer.",tags:["MediaPipe","Vision","PyQt6","En local"],url:GITHUB+"/BlinkGuard"}
+      {h:"BlinkGuard",p:"Détection de somnolence en temps réel pour les lecteurs. MediaPipe Face Mesh suit le ratio d'ouverture des yeux via une webcam standard et déclenche une alarme progressive. 100 % en local.",metric:"Temps réel · 100% en local",why:"le 100 % local protège le flux webcam et supprime la latence réseau qu'une alarme temps réel ne peut tolérer.",tags:["MediaPipe","Vision","PyQt6","En local"],url:GITHUB+"/BlinkGuard"},
+      {h:"Mood Librarian",p:"Une IA agentique qui recommande des mangas selon votre humeur — et explique pourquoi, en pointant un moment précis à lire. Une boucle d'appels d'outils façon ReAct, sur un LLM hébergé chez Groq, raisonne via des outils qui trouvent et vérifient les titres (MyAnimeList, OpenLibrary). Livrée comme un service FastAPI déployé sur Render, avec un endpoint protégé par clé d'API, une limitation de débit par IP et des délais d'expiration. Un garde-fou de sécurité détecte le langage de détresse et renvoie des ressources d'aide plutôt qu'une recommandation ; le texte de l'humeur n'est jamais stocké.",metric:"En ligne sur Render · agent ReAct · CI (ruff + pytest)",why:"chaque recommandation doit se justifier face à l'humeur exprimée, donc l'agent donne une raison concrète plutôt qu'une correspondance générique — et le garde-fou de détresse prime toujours sur la recommandation.",tags:["FastAPI","Groq","ReAct","Docker","Render","pytest"],url:GITHUB+"/mood-librarian-agent"}
     ],
     skills:[
       {h:"IA, Deep Learning & ML",items:["TensorFlow","Keras","scikit-learn","Feature engineering","GCP","Azure"]},
